@@ -4,6 +4,8 @@ providers:
   - name: BladeRunner # A uniquely identifiable name for the provider
     folder: AT300 # The folder where to place the dashboards
     type: file
+    disableDeletion: false
+    allowUiUpdates: true
     options:
       path: /etc/grafana/dashboards
         # Default path for Windows: C:/Program Files/GrafanaLabs/grafana/public/dashboards

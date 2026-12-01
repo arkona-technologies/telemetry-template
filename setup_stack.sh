@@ -89,13 +89,13 @@ while [ $attempt -le $max_attempts ]; do
     if [ -n "$dbgrep" ]; then
       success=true
       printf "\n    --------------------------------------------------------"
-      printf "\n    ${COLOR_LIGHT_GREEN}Database $DB_NAME created succesfully${COLOR_NC}"
+      printf "\n    ${COLOR_LIGHT_GREEN}Database $DB_NAME created successfully${COLOR_NC}"
       printf "\n    --------------------------------------------------------\n"
       break
     else
       if $CONTAINER_ENGINE exec influxdb influxdb3 create database --retention-period $RETENTION_PERIOD "$DB_NAME"; then
         printf "\n    --------------------------------------------------------"
-        printf "\n    ${COLOR_LIGHT_GREEN}Database $DB_NAME created succesfully${COLOR_NC}"
+        printf "\n    ${COLOR_LIGHT_GREEN}Database $DB_NAME created successfully${COLOR_NC}"
         printf "\n    --------------------------------------------------------\n"
         printf "To see how you can generate additional databases and non-admin tokens, execute:\n ${COLOR_WHITE} \"  docker exec influxdb influxdb3 create --help\"${COLOR_NC}\n"
         success=true

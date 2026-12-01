@@ -192,6 +192,7 @@ NOTE: The credential system for influx3 has changed, but data ingestion is compa
    ```
 - [Write data with telegraf (from csv file)](https://docs.influxdata.com/influxdb3/core/write-data/use-telegraf/csv/)
 
+
 # Hardware recommendations
 
 As a very rough recommendation there are two scenarios:
@@ -208,6 +209,10 @@ Bigger installations like __40__ blades or more** with the default configuration
 > **Provided numbers are to be handled with caution as they can differ due to setup and usage. Our lab has around 45 blades running, all being monitored on one server (32 core EPYC, 192GB RAM, SSD raid10, data stored for 7d plus downsampled data for a year plus some other data and services with a load of 30GB RAM used, 140GB RAM cached for influx, 30% CPU in average and __*~300GB*__ of data in influx.
 
 > For hosts with limited resources it is recommended to set memory limits for containers and applications in the wizard to avoid exceeding the capabilites.
+
+## Troubleshoot telemetry
+
+[See troubleshooting](.readme/troubleshooting.md) 
 
 ## Links
 
