@@ -20,7 +20,7 @@ services:
     ports:
       - '8086:8181'
     volumes:
-      - ./influxdb3/data:/home/influxdb3/.influxdb3 
+      - ./influxdb3/data:/home/influxdb3/.influxdb3 # binds volume for data persistence and rules out usage of docker overlay storage driver
       - ./influxdb3/auth:/etc/influxdb3/auth:ro
     command:
       - influxdb3
@@ -33,6 +33,8 @@ services:
       - INFLUXDB3_ADMIN_TOKEN_FILE=/etc/influxdb3/auth/admin-token.json
       - INFLUXDB3_HOST=http://127.0.0.1:8181
       - INFLUXDB3_AUTH_TOKEN=${DB_TOKEN}
+      - INFLUXDB3_NUM_IO_THREADS=4 # increase if you encounter "maximum queue size exceeded" errors in vtelemetry
+      - INFLUXDB3_EXEC_MEM_POOL_SIZE=35% # reserves percentage of max memory for data ingestion
       - INFLUXDB3_MAX_MEMORY_BYTES=${INFLUX3_MAX_MEMORY_BYTES}
       - INFLUXDB3_QUERY_MEMORY_POOL_BYTES=${INFLUX3_QUERY_MEMORY_POOL_BYTES}
       - INFLUXDB3_SINGLE_QUERY_MEMORY_LIMIT_BYTES=${INFLUX3_SINGLE_QUERY_MEMORY_LIMIT_BYTES}
@@ -65,7 +67,7 @@ services:
       - PV_DB_PASSWORD=${DB_PASSWORD}
       - PV_DB_USER=${DB_USER}
       - PV_DB_TOKEN=${DB_TOKEN}
-      - GF_SECURITY_ALLOW_EMBEDDING=true
+      - GF_SECURITY_ALLOW_EMBEDDING=true # panels can be embedded externally
       - GF_AUTH_ANONYMOUS_ENABLED=true
       - GF_AUTH_ANONYMOUS_ORG_ROLE=Admin
       - GF_DASHBOARDS_MIN_REFRESH_INTERVAL=100ms
